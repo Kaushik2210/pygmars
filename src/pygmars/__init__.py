@@ -126,7 +126,7 @@ def convert_pygments_token_to_label(token):
     return label
 
 
-only_wordchars = re.compile(r"[^A-Z0-9\-]").sub
+only_wordchars = re.compile(r"[^A-Z0-9]+").sub
 
 
 def as_token_label(s):
@@ -136,7 +136,6 @@ def as_token_label(s):
     They do not start with a digit or dash and do not end with a dash.
     """
     s = str(s).upper()
-    s = only_wordchars(" ", s)
-    s = " ".join(s.split())
-    s = s.replace(" ", "-").replace("--", "-").strip("-").lstrip("0123456789")
-    return s
+    # any run of characters other than letters and digits becomes one dash
+    s = only_wordchars("-", s)
+    return s.lstrip("0123456789-").rstrip("-")

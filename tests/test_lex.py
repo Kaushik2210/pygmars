@@ -40,3 +40,21 @@ class TestLexer(unittest.TestCase):
             Lexer(matchers)
         except InvalidLexerMatcher:
             pass
+
+
+def test_as_token_label_follows_its_documented_rules():
+    from pygmars import as_token_label
+
+    expected = {
+        "Text.Whitespace": "TEXT-WHITESPACE",
+        "a---b": "A-B",
+        "a - b": "A-B",
+        "a_-_b": "A-B",
+        "12-34-x": "X",
+        "1-a": "A",
+        "--a--": "A",
+        "3": "",
+        "9a-8b": "A-8B",
+    }
+    for text, label in expected.items():
+        assert as_token_label(text) == label, text
